@@ -33,9 +33,37 @@ model.fit(X_train, y_train)
 print("✅ Model Ready!")
 
 # Home Page
-@app.route("/")
+from flask import Flask, render_template, request, redirect, url_for, session
+
+app.secret_key = "heart_secret_key"
+
+@app.route("/", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        # Change these credentials if you want
+        if username == "admin" and password == "admin123":
+            session["user"] = username
+            return redirect(url_for("home"))
+        else:
+            return render_template("login.html", error="Invalid Username or Password")
+
+    return render_template("login.html")
+
+
+@app.route("/home")
 def home():
+    if "user" not in session:
+        return redirect(url_for("login"))
     return render_template("index.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 @app.route("/predict")
 def prediction_page():
     return render_template("predict.html")
