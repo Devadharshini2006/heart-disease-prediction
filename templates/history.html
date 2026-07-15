@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f5f7fa;
+            margin:0;
+        }
+
+        nav{
+            background:#ff4b5c;
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-right:20px;
+            font-weight:bold;
+        }
+
+        h1{
+            text-align:center;
+            color:#ff4b5c;
+            margin-top:20px;
+        }
+
+        table{
+            width:90%;
+            margin:30px auto;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#ff4b5c;
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/predict">Prediction</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/about">About</a>
+</nav>
+
+<h1>📊 Prediction History</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Prediction</th>
+    <th>Risk Score</th>
+    <th>Risk Level</th>
+</tr>
+
+{% for row in records %}
+
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}%</td>
+    <td>{{ row[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

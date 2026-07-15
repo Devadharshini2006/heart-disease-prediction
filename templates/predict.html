@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction - HeartSense AI</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f5f7fa;
+            margin:0;
+        }
+
+        nav{
+            background:#ff4b5c;
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-right:20px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:600px;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 0px 15px lightgray;
+        }
+
+        h2{
+            text-align:center;
+            color:#ff4b5c;
+        }
+
+        input{
+            width:95%;
+            padding:10px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#ff4b5c;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/predict">Prediction</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+
+    <h2>❤️ Heart Disease Prediction</h2>
+
+    <form action="/predict-result" method="post">
+
+        <input type="number" name="age" placeholder="Age" required>
+
+        <input type="number" name="sex" placeholder="Sex (1=Male, 0=Female)" required>
+
+        <input type="number" name="cp" placeholder="Chest Pain (0-3)" required>
+
+        <input type="number" name="trestbps" placeholder="Blood Pressure" required>
+
+        <input type="number" name="chol" placeholder="Cholesterol" required>
+
+        <input type="number" name="thalach" placeholder="Maximum Heart Rate" required>
+
+        <input type="number" name="exang" placeholder="Exercise Angina (1/0)" required>
+
+        <input type="number" step="0.1" name="oldpeak" placeholder="Oldpeak" required>
+
+        <input type="number" name="slope" placeholder="Slope (0-2)" required>
+
+        <input type="number" name="ca" placeholder="Number of Vessels (0-3)" required>
+
+        <input type="number" name="thal" placeholder="Thal (0-2)" required>
+
+        <button type="submit">
+            Predict Heart Disease
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f5f7fa;
+            text-align:center;
+            padding-top:100px;
+        }
+
+        .card{
+            width:500px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 0px 15px lightgray;
+        }
+
+        h1{
+            color:#ff4b5c;
+        }
+
+        .result{
+            font-size:28px;
+            font-weight:bold;
+            margin-top:20px;
+        }
+
+        .score{
+            font-size:24px;
+            color:#333;
+            margin-top:20px;
+        }
+        .badge{
+    display:inline-block;
+    padding:12px 25px;
+    background:#ff4b5c;
+    color:white;
+    border-radius:25px;
+    font-size:20px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+        .btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:12px 25px;
+            background:#ff4b5c;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>❤️ Prediction Result</h1>
+
+    <div class="result">
+        {{ prediction }}
+    </div>
+
+   <div class="score">
+    Risk Level: {{ risk_level }}
+</div>
+
+<div class="badge">
+    {{ risk_level }}
+</div>
+
+<br>
+
+<div style="text-align:left; margin-top:20px;">
+    <h3>Health Recommendations</h3>
+
+    <ul>
+        {% for tip in tips %}
+            <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<a href="/predict" class="btn">
+    Predict Again
+</a>
+
+</div>
+
+</body>
+</html>

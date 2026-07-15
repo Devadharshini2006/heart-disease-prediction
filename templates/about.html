@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HeartSense AI</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#ff4b5c,#ff758c);
+            color:white;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 50px;
+            background:rgba(0,0,0,0.15);
+        }
+
+        nav h2{
+            font-size:30px;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .hero{
+            height:80vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:55px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            width:70%;
+            font-size:20px;
+            line-height:1.6;
+        }
+
+        .btn{
+            margin-top:30px;
+            padding:15px 30px;
+            background:white;
+            color:#ff4b5c;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+    <h2>❤️ HeartSense AI</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/predict">Prediction</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/history">History</a><li>
+<li><a href="/about">About</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+
+    <h1>Heart Disease Prediction System</h1>
+
+    <p>
+        HeartSense AI is a Machine Learning based healthcare platform
+        that predicts the risk of heart disease using patient health
+        parameters and intelligent predictive models.
+    </p>
+
+    <a href="/predict" class="btn">
+        Start Prediction
+    </a>
+
+</div>
+
+</body>
+</html>
